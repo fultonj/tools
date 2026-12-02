@@ -9,11 +9,21 @@ font pango:monospace 8
 ### WAYLAND UPDATE: Changed environment flag from i3 to sway
 exec --no-startup-id dex-autostart --autostart --environment sway
 
+### Lock after 30 min idle, blank the panel after 60 min.
+### Any key press lights the panel again (swayidle `resume`) and shows the
+### swaylock password prompt. $mod+Shift+o is only a fallback for the rare case
+### where the panel stays dark.
 exec swayidle -w \
-    timeout 900 'swaylock -f -c 000000' \
-    timeout 915 'swaymsg "output * dpms off"' \
-    resume 'swaymsg "output * dpms on"' \
+    timeout 1800 'swaylock -f -c 000000' \
+    timeout 3600 'swaymsg "output * dpms off"' \
+    resume     'swaymsg "output * dpms on"' \
     before-sleep 'swaylock -f -c 000000'
+
+# Lock the session now.
+bindsym $mod+Escape exec swaylock -f -c 000000
+# Fallback display wake (works while locked) and manual blank.
+bindsym --locked $mod+Shift+o exec swaymsg 'output * dpms on'
+bindsym $mod+Shift+Escape exec swaymsg 'output * dpms off'
 
 # NetworkManager applet
 exec --no-startup-id nm-applet
