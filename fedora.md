@@ -5,7 +5,7 @@ I used v42 (Adams) of the
 when I initially wrote this. That version of this repo is tagged
 [fedora42](https://github.com/fultonj/tools/blob/fedora42/fedora.md).
 
-I have since upgraded to Fedora 43 and switched to [Sway](https://swaywm.org).
+I have since upgraded to Fedora 45 and switched to [Sway](https://swaywm.org).
 There is a [Fedora Sway Spin](https://fedoraproject.org/spins/sway/).
 
 ## Hardware
@@ -29,6 +29,26 @@ groups, tmux or buffers) to manage multiple instances.
 - [~/.config/sway/config](config/sway/config) use `swaymsg reload` after changing
 - [waybar configuration](config/waybar).
 - My `.bashrc` has `alias xlock='swaylock -c 000000'`
+
+## Clipboard
+
+Middle-click pastes the *primary selection*, i.e. the text you last
+highlighted with the mouse. That is a different buffer from the one
+`Ctrl+C` fills, so `Ctrl+C` then middle-click will not work.
+
+Also, since Fedora 44 `gsettings-desktop-schemas` defaults
+`org.gnome.desktop.interface gtk-enable-primary-paste` to `false`, which
+silently turns off middle-click paste in Chrome and other GTK apps. Restore
+it with:
+```
+gsettings set org.gnome.desktop.interface gtk-enable-primary-paste true
+```
+The user value persists in `~/.config/dconf/user`. Restart Chrome after
+changing it, since it reads the setting at startup. Diagnose with:
+```
+wl-paste --primary   # what middle-click would paste
+wl-paste             # what Ctrl+V would paste
+```
 
 ## xremap
 
